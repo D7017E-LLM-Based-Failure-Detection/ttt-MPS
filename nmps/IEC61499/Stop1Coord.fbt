@@ -63,62 +63,106 @@
     </InternalVars>
     <ECC>
       <ECState Name="START" Comment="Initial State" x="1200" y="900" />
-      <ECState Name="DO_INIT" x="1200" y="200">
+      <ECState Name="DO_INIT" x="688" y="268">
         <ECAction Algorithm="algInit" Output="INITO" />
         <ECAction Output="REL_CNF" />
         <ECAction Output="STATE_CNF" />
       </ECState>
-      <ECState Name="DO_EVAL" x="2200" y="900">
+      <ECState Name="DO_EVAL" x="2088" y="640">
         <ECAction Algorithm="algEval" Output="STATE_CNF" />
       </ECState>
-      <ECState Name="DO_ARR_TMR" x="2200" y="300">
+      <ECState Name="DO_ARR_TMR" x="2240" y="164">
         <ECAction Algorithm="algArrTmr" Output="STATE_CNF" />
       </ECState>
-      <ECState Name="DO_TEST_DONE" x="2200" y="1200">
+      <ECState Name="DO_TEST_DONE" x="2116" y="1272">
         <ECAction Algorithm="algTestDone" Output="STATE_CNF" />
       </ECState>
-      <ECState Name="DO_REL_TMR" x="2200" y="1600">
+      <ECState Name="DO_REL_TMR" x="2100" y="2048">
         <ECAction Algorithm="algRelTmr" />
         <ECAction Algorithm="algEval" Output="STATE_CNF" />
       </ECState>
       <ECState Name="DISPATCH" x="3300" y="900" />
-      <ECState Name="EMIT_REL" x="4500" y="300">
+      <ECState Name="EMIT_REL" x="3864" y="220">
         <ECAction Algorithm="algClrRel" Output="REL_CNF" />
       </ECState>
-      <ECState Name="EMIT_ARR_START" x="4500" y="600">
+      <ECState Name="EMIT_ARR_START" x="4372" y="492">
         <ECAction Algorithm="algClrArrStart" Output="ARR_TMR_START" />
       </ECState>
-      <ECState Name="EMIT_ARR_STOP" x="4500" y="900">
+      <ECState Name="EMIT_ARR_STOP" x="4524" y="1012">
         <ECAction Algorithm="algClrArrStop" Output="ARR_TMR_STOP" />
       </ECState>
-      <ECState Name="EMIT_REL_START" x="4500" y="1200">
+      <ECState Name="EMIT_REL_START" x="4316" y="1604">
         <ECAction Algorithm="algClrRelStart" Output="REL_TMR_START" />
       </ECState>
-      <ECState Name="EMIT_REL_STOP" x="4500" y="1500">
+      <ECState Name="EMIT_REL_STOP" x="3748" y="1792">
         <ECAction Algorithm="algClrRelStop" Output="REL_TMR_STOP" />
       </ECState>
-      <ECTransition Source="START" Destination="DO_INIT" Condition="INIT" x="1200" y="625" />
-      <ECTransition Source="DO_INIT" Destination="START" Condition="1" x="1280.203" y="550" />
-      <ECTransition Source="START" Destination="DO_EVAL" Condition="REQ_CFG" x="1682.253" y="815.4122" />
-      <ECTransition Source="START" Destination="DO_EVAL" Condition="REQ_SNS" x="1682.253" y="903.6232" />
-      <ECTransition Source="START" Destination="DO_ARR_TMR" Condition="ARR_TMR_DONE" x="1687.314" y="525" />
-      <ECTransition Source="START" Destination="DO_TEST_DONE" Condition="TEST_DONE" x="1709.716" y="1055.368" />
-      <ECTransition Source="START" Destination="DO_REL_TMR" Condition="REL_TMR_DONE" x="1753.167" y="1188.558" />
-      <ECTransition Source="DO_EVAL" Destination="DISPATCH" Condition="1" x="2744.037" y="814.9193" />
-      <ECTransition Source="DO_ARR_TMR" Destination="DISPATCH" Condition="1" x="2800.888" y="534.1578" />
-      <ECTransition Source="DO_TEST_DONE" Destination="DISPATCH" Condition="1" x="2746.317" y="967.769" />
-      <ECTransition Source="DO_REL_TMR" Destination="DISPATCH" Condition="1" x="2740.277" y="1175" />
-      <ECTransition Source="DISPATCH" Destination="EMIT_REL" Condition="wantRelCnf" x="3887.399" y="524.2919" />
-      <ECTransition Source="EMIT_REL" Destination="DISPATCH" Condition="1" x="3947.353" y="667.7068" />
-      <ECTransition Source="DISPATCH" Destination="EMIT_ARR_START" Condition="wantArrStart" x="3866.972" y="672.9231" />
-      <ECTransition Source="EMIT_ARR_START" Destination="DISPATCH" Condition="1" x="3914.631" y="831.5697" />
-      <ECTransition Source="DISPATCH" Destination="EMIT_ARR_STOP" Condition="wantArrStop" x="3856.4" y="813.4753" />
-      <ECTransition Source="EMIT_ARR_STOP" Destination="DISPATCH" Condition="1" x="3856.4" y="986.5247" />
-      <ECTransition Source="DISPATCH" Destination="EMIT_REL_START" Condition="wantRelStart" x="3914.631" y="968.4303" />
-      <ECTransition Source="EMIT_REL_START" Destination="DISPATCH" Condition="1" x="3867.525" y="1127.1" />
-      <ECTransition Source="DISPATCH" Destination="EMIT_REL_STOP" Condition="wantRelStop" x="3947.353" y="1132.293" />
-      <ECTransition Source="EMIT_REL_STOP" Destination="DISPATCH" Condition="1" x="3884.777" y="1275" />
-      <ECTransition Source="DISPATCH" Destination="START" Condition="1" x="2226.289" y="980.0771" />
+      <ECTransition Source="START" Destination="DO_INIT" Condition="INIT" x="938.2628" y="659">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="253.8105,192.9848,218.1895,149.0152" />
+      </ECTransition>
+      <ECTransition Source="DO_INIT" Destination="START" Condition="1" x="1010.245" y="536.7889">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="237.6149,108.2782,273.2359,152.2478" />
+      </ECTransition>
+      <ECTransition Source="START" Destination="DO_EVAL" Condition="REQ_CFG" x="1620.979" y="692.7281">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="381.8262,176.0419,431.3001,161.5563" />
+      </ECTransition>
+      <ECTransition Source="START" Destination="DO_EVAL" Condition="REQ_SNS" x="1642.707" y="766.939">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="389.069,200.7789,438.543,186.2932" />
+      </ECTransition>
+      <ECTransition Source="START" Destination="DO_ARR_TMR" Condition="ARR_TMR_DONE" x="1711.795" y="457">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="392.8113,134.3181,467.1887,81.68186" />
+      </ECTransition>
+      <ECTransition Source="START" Destination="DO_TEST_DONE" Condition="TEST_DONE" x="1693.742" y="1012.033">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="396.4477,237.1858,451.3657,259.4887" />
+      </ECTransition>
+      <ECTransition Source="START" Destination="DO_REL_TMR" Condition="REL_TMR_DONE" x="1713.268" y="1427.727">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="398.0837,309.5909,466.2654,396.5605" />
+      </ECTransition>
+      <ECTransition Source="DO_EVAL" Destination="DISPATCH" Condition="1" x="2689.543" y="731.678">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="626.5696,185,713.5139,175.5152" />
+      </ECTransition>
+      <ECTransition Source="DO_ARR_TMR" Destination="DISPATCH" Condition="1" x="2822.424" y="470.3943">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="668.8546,86.14663,744.6622,138.7829" />
+      </ECTransition>
+      <ECTransition Source="DO_TEST_DONE" Destination="DISPATCH" Condition="1" x="2698.057" y="1006.51">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="641.5071,257.6515,712.4929,235.3485" />
+      </ECTransition>
+      <ECTransition Source="DO_REL_TMR" Destination="DISPATCH" Condition="1" x="2696.364" y="1399">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="629.5455,386.9848,720.4545,300.0152" />
+      </ECTransition>
+      <ECTransition Source="DISPATCH" Destination="EMIT_REL" Condition="wantRelCnf" x="3576.672" y="485">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="875.6067,138.9848,915.3932,91.01519" />
+      </ECTransition>
+      <ECTransition Source="EMIT_REL" Destination="DISPATCH" Condition="1" x="3647.182" y="607.8801">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="934.6359,131.9753,894.8493,179.9449" />
+      </ECTransition>
+      <ECTransition Source="DISPATCH" Destination="EMIT_ARR_START" Condition="wantArrStart" x="3811.587" y="620.9744">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="925.8719,161.9848,992.1279,137.0152" />
+      </ECTransition>
+      <ECTransition Source="EMIT_ARR_START" Destination="DISPATCH" Condition="1" x="3875.072" y="769.5972">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="1001.134,184.7135,934.6515,210.0164" />
+      </ECTransition>
+      <ECTransition Source="DISPATCH" Destination="EMIT_ARR_STOP" Condition="wantArrStop" x="3885.441" y="868.8535">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="936.7473,210.1207,1002.009,216.0923" />
+      </ECTransition>
+      <ECTransition Source="EMIT_ARR_STOP" Destination="DISPATCH" Condition="1" x="3866.481" y="1039.581">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="999.7307,266.5594,934.4692,260.3745" />
+      </ECTransition>
+      <ECTransition Source="DISPATCH" Destination="EMIT_REL_START" Condition="wantRelStart" x="3860.884" y="1190.353">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="930.181,267.4662,1002.296,317.4358" />
+      </ECTransition>
+      <ECTransition Source="EMIT_REL_START" Destination="DISPATCH" Condition="1" x="3799.136" y="1327">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="988.0577,362.9848,915.9424,313.0152" />
+      </ECTransition>
+      <ECTransition Source="DISPATCH" Destination="EMIT_REL_STOP" Condition="wantRelStop" x="3595.756" y="1312.339">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="886.8579,292.4615,919.8232,358.0977" />
+      </ECTransition>
+      <ECTransition Source="EMIT_REL_STOP" Destination="DISPATCH" Condition="1" x="3521.685" y="1421">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="897.4826,394.3181,864.5173,328.6819" />
+      </ECTransition>
+      <ECTransition Source="DISPATCH" Destination="START" Condition="1" x="2214.281" y="805.2417">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="624.5696,178,480.5696,213" />
+      </ECTransition>
     </ECC>
     <Algorithm Name="algInit" Comment="Initialize Stop 1 coordinator state and outputs">
       <ST><![CDATA[QO := QI;

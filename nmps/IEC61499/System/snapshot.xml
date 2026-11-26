@@ -16,8 +16,8 @@
       <device id="9b129585-0c86-45b1-8b59-a88961e02156" CompileTime="2026-11-25 09:16:23Z">
         <sref snapshot="{7DEAC401-CF0B-4AC7-8DA0-111F1AC0D7D9}" state="ACTIVE" />
       </device>
-      <device id="3787d19b-21b6-4484-a451-1bc349975489" CompileTime="2026-11-25 09:43:50Z">
-        <sref snapshot="{7707AB5D-CE9B-4CEE-BAA2-374E2C3C5DFF}" state="ACTIVE_MODIFIED" />
+      <device id="3787d19b-21b6-4484-a451-1bc349975489" CompileTime="2026-11-25 22:16:33Z">
+        <sref snapshot="{D7ED0123-E06D-4504-AD36-954688FF608C}" state="ACTIVE" />
       </device>
     </network_profile>
   </deployment>
