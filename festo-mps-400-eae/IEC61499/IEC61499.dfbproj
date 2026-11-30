@@ -200,6 +200,22 @@
       <IEC61499Type>SystemDevice</IEC61499Type>
       <DependentUpon>c440123d-ccc1-447a-bdaa-3b96ba6d77e9.sysdev</DependentUpon>
     </None>
+    <None Include="System\6bef7a71-49b0-45a1-8218-64efef555adf\d2401001-4c10-4b80-9a10-000000000001\d2401001-4c10-4b80-9a10-000000000001.hcf">
+      <IEC61499Type>SystemDevice</IEC61499Type>
+      <DependentUpon>d2401001-4c10-4b80-9a10-000000000001.sysdev</DependentUpon>
+    </None>
+    <None Include="System\6bef7a71-49b0-45a1-8218-64efef555adf\d2401001-4c10-4b80-9a10-000000000001\d2401001-4c10-4b80-9a10-000000000001.Simulation.Binding.xml">
+      <IEC61499Type>SystemDevice</IEC61499Type>
+      <DependentUpon>d2401001-4c10-4b80-9a10-000000000001.sysdev</DependentUpon>
+    </None>
+    <None Include="System\6bef7a71-49b0-45a1-8218-64efef555adf\d2401001-4c10-4b80-9a10-000000000001\E0601B81-4A3A-4A96-B6C2-007BDC680D59.Properties.xml">
+      <IEC61499Type>SystemDevice</IEC61499Type>
+      <DependentUpon>d2401001-4c10-4b80-9a10-000000000001.sysdev</DependentUpon>
+    </None>
+    <None Include="System\6bef7a71-49b0-45a1-8218-64efef555adf\d2401001-4c10-4b80-9a10-000000000001\F513CAE3-7194-4086-936C-02912EA0B352.Properties.xml">
+      <IEC61499Type>SystemDevice</IEC61499Type>
+      <DependentUpon>d2401001-4c10-4b80-9a10-000000000001.sysdev</DependentUpon>
+    </None>
     <None Include="System\OpenAdapter\OpenAdapter.Connections.xml" />
   </ItemGroup>
   <ItemGroup>
@@ -237,6 +253,14 @@
     <Compile Include="System\6bef7a71-49b0-45a1-8218-64efef555adf\c440123d-ccc1-447a-bdaa-3b96ba6d77e9\2964FF8937C9313D.sysres">
       <IEC61499Type>SystemResource</IEC61499Type>
       <DependentUpon>c440123d-ccc1-447a-bdaa-3b96ba6d77e9.sysdev</DependentUpon>
+    </Compile>
+    <Compile Include="System\6bef7a71-49b0-45a1-8218-64efef555adf\d2401001-4c10-4b80-9a10-000000000001.sysdev">
+      <IEC61499Type>SystemDevice</IEC61499Type>
+      <DependentUpon>6bef7a71-49b0-45a1-8218-64efef555adf.system</DependentUpon>
+    </Compile>
+    <Compile Include="System\6bef7a71-49b0-45a1-8218-64efef555adf\d2401001-4c10-4b80-9a10-000000000001\D240100100000001.sysres">
+      <IEC61499Type>SystemResource</IEC61499Type>
+      <DependentUpon>d2401001-4c10-4b80-9a10-000000000001.sysdev</DependentUpon>
     </Compile>
     <Compile Include="System\6bef7a71-49b0-45a1-8218-64efef555adf\f7d832e6-2374-4871-aafd-991b1d817d4e.sysapp">
       <DependentUpon>6bef7a71-49b0-45a1-8218-64efef555adf.system</DependentUpon>
@@ -323,6 +347,24 @@
     </Content>
     <Content Include="System\6bef7a71-49b0-45a1-8218-64efef555adf\c440123d-ccc1-447a-bdaa-3b96ba6d77e9\2964FF8937C9313D\symlink.xml">
       <DependentUpon>2964FF8937C9313D.sysres</DependentUpon>
+    </Content>
+    <Content Include="System\6bef7a71-49b0-45a1-8218-64efef555adf\d2401001-4c10-4b80-9a10-000000000001\D240100100000001\offline.xml">
+      <IEC61499Type>CAT_OFFLINE</IEC61499Type>
+      <DependentUpon>D240100100000001.sysres</DependentUpon>
+      <Plugin>OfflineParametrizationEditor</Plugin>
+    </Content>
+    <Content Include="System\6bef7a71-49b0-45a1-8218-64efef555adf\d2401001-4c10-4b80-9a10-000000000001\D240100100000001\opcua.xml">
+      <DependentUpon>D240100100000001.sysres</DependentUpon>
+      <Plugin>OPCUAConfigurator</Plugin>
+      <IEC61499Type>CAT_OPCUA</IEC61499Type>
+    </Content>
+    <Content Include="System\6bef7a71-49b0-45a1-8218-64efef555adf\d2401001-4c10-4b80-9a10-000000000001\D240100100000001\opcuaclient.xml">
+      <DependentUpon>D240100100000001.sysres</DependentUpon>
+      <Plugin>OPCUAClientConfigurator</Plugin>
+      <IEC61499Type>CAT_OPCUACLIENT</IEC61499Type>
+    </Content>
+    <Content Include="System\6bef7a71-49b0-45a1-8218-64efef555adf\d2401001-4c10-4b80-9a10-000000000001\D240100100000001\symlink.xml">
+      <DependentUpon>D240100100000001.sysres</DependentUpon>
     </Content>
     <Content Include="System\6bef7a71-49b0-45a1-8218-64efef555adf\f7d832e6-2374-4871-aafd-991b1d817d4e\7071b388-2da2-45ee-b1e1-68dd443ea638\offline.xml">
       <IEC61499Type>CAT_OFFLINE</IEC61499Type>

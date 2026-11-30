@@ -191,6 +191,12 @@
     <Compile Include="V0_DS.cnv.Designer.cs">
       <DependentUpon>V0_DS.cnv.cs</DependentUpon>
     </Compile>
+    <Compile Include="V0_HP.cnv.cs">
+      <Canvas>true</Canvas>
+    </Compile>
+    <Compile Include="V0_HP.cnv.Designer.cs">
+      <DependentUpon>V0_HP.cnv.cs</DependentUpon>
+    </Compile>
     <Compile Include="V0_TS.cnv.cs">
       <Canvas>true</Canvas>
     </Compile>
@@ -239,6 +245,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="V0_DS.cnv.resx">
       <DependentUpon>V0_DS.cnv.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="V0_HP.cnv.resx">
+      <DependentUpon>V0_HP.cnv.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="V0_TS.cnv.resx">
       <DependentUpon>V0_TS.cnv.cs</DependentUpon>

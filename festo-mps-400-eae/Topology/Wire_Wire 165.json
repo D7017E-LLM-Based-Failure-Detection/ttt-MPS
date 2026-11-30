@@ -1,0 +1,15 @@
+{
+  "references": [
+    {
+      "diagramPath": "Physical Views",
+      "sourceSide": 1,
+      "destinationSide": 1
+    }
+  ],
+  "label": "Wire 165",
+  "identifier": "Wire 165",
+  "sourceEquipment": "29c905da-d3f8-4990-a95d-5b6c3ea19d32",
+  "sourcePortIdentifier": "Port4",
+  "destinationEquipment": "d2401001-4c10-4b80-9a10-000000000010",
+  "destinationPortIdentifier": "Ethernet1_1"
+}

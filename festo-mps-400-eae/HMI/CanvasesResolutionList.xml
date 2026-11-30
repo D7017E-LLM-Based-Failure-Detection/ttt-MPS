@@ -12,6 +12,9 @@
         <Canvas Name="V0_CV" Title="Conveyor" Tooltip="" Instance="HMI.Main.Canvases.V0_CV">
           <Children />
         </Canvas>
+        <Canvas Name="V0_HP" Title="Handling &amp; Processing" Tooltip="" Instance="HMI.Main.Canvases.V0_HP">
+          <Children />
+        </Canvas>
       </Canvases>
     </Topology>
   </CanvasResolution>

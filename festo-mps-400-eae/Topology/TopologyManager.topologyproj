@@ -46,11 +46,13 @@
     <None Include="BroadcastDomain_Default Network.json" />
     <None Include="Equipment_Conveyor System.json" />
     <None Include="Equipment_Distributing Station.json" />
+    <None Include="Equipment_Handling Processing.json" />
     <None Include="Equipment_Switch_1.json" />
     <None Include="Equipment_Testing.json" />
     <None Include="Equipment_Workstation_1.json" />
     <None Include="Wire_Wire 117.json" />
     <None Include="Wire_Wire 141.json" />
+    <None Include="Wire_Wire 165.json" />
     <None Include="Wire_Wire 69.json" />
     <None Include="Wire_Wire 93.json" />
   </ItemGroup>

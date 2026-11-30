@@ -94,8 +94,7 @@ def main():
     inner = {n: i for i, n in re.findall(r'<FB ID="([0-9A-F]+)" Name="(D[IO]\d\d)"', cat)}
     assert len(var_ids) >= 64 and len(inner) == 32, (len(var_ids), len(inner))
 
-    layer = next(SYSDIR.glob("*/*.syslay"))
-    files = {layer: layer.read_text(encoding="utf-8-sig")}
+    files = {p: p.read_text(encoding="utf-8-sig") for p in SYSDIR.glob("*/*.syslay")}
     devices = {}
     for sysres in SYSDIR.glob("*/*.sysres"):
         dev_id = sysres.parent.name
