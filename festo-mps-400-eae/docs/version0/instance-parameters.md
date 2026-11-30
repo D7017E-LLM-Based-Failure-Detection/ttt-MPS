@@ -48,28 +48,7 @@ Inputs and outputs marked ⚠ are to be checked on the hardware (their legacy na
 | DI14 | Panel I6 external | DO14 | Panel Q6 external | -1 | T#0s |
 | DI15 | Panel I7 external | DO15 | Panel Q7 external | -1 | T#0s |
 
-## `HS2` — device `PLC_HP` (plc-handling-processing), modules 1 + 2
-
-| Channel | `LabelDIxx` | Channel | `LabelDOxx` | `ExclDOxx` | `PulseDOxx` |
-|---|---|---|---|---|---|
-| DI00 | I0 PART_AV Workpiece available | DO00 | O0 1M1 Handling to upstream station | 1 | T#0s |
-| DI01 | I1 1B1 Handling at upstream station | DO01 | O1 1M2 Handling to downstream station | 0 | T#0s |
-| DI02 | I2 1B2 Handling at downstream station | DO02 | O2 2M1 Extend gripper (lower) | -1 | T#0s |
-| DI03 | I3 1B3 Handling at sorting (middle) position | DO03 | O3 3M1 Open gripper | -1 | T#0s |
-| DI04 | I4 2B1 Gripper extended (lowered) | DO04 | O4 spare | -1 | T#0s |
-| DI05 | I5 2B2 Gripper retracted (raised) | DO05 | O5 spare | -1 | T#0s |
-| DI06 | I6 3B1 Workpiece is not black | DO06 | O6 spare | -1 | T#0s |
-| DI07 | I7 IP_FI Downstream station free | DO07 | O7 IP_N_FO Station occupied | -1 | T#0s |
-| DI08 | Panel I0 S1 START | DO08 | Panel Q0 P1 START lamp | -1 | T#0s |
-| DI09 | Panel I1 S2 STOP (NC) | DO09 | Panel Q1 P2 RESET lamp | -1 | T#0s |
-| DI10 | Panel I2 S3 AUTO/MAN | DO10 | Panel Q2 P3 lamp | -1 | T#0s |
-| DI11 | Panel I3 S4 RESET | DO11 | Panel Q3 P4 lamp | -1 | T#0s |
-| DI12 | Panel I4 external | DO12 | Panel Q4 external | -1 | T#0s |
-| DI13 | Panel I5 external E-stop | DO13 | Panel Q5 external | -1 | T#0s |
-| DI14 | Panel I6 external | DO14 | Panel Q6 external | -1 | T#0s |
-| DI15 | Panel I7 external | DO15 | Panel Q7 external | -1 | T#0s |
-
-## `PS` — device `PLC_HP` (plc-handling-processing), modules 3 + 4
+## `PS` — device `PLC_HP` (plc-handling-processing), modules 1 + 2
 
 | Channel | `LabelDIxx` | Channel | `LabelDOxx` | `ExclDOxx` | `PulseDOxx` |
 |---|---|---|---|---|---|
@@ -80,6 +59,27 @@ Inputs and outputs marked ⚠ are to be checked on the hardware (their legacy na
 | DI04 | I4 1B2 Drilling unit in lower position | DO04 | O4 M4 Fixing (clamping) workpiece | -1 | T#0s |
 | DI05 | I5 B3 Indexing table positioned | DO05 | O5 M5 Proofing (checking) workpiece | -1 | T#0s |
 | DI06 | I6 B4 Checking drill hole ok | DO06 | O6 M6 Push out workpiece | -1 | T#0s |
+| DI07 | I7 IP_FI Downstream station free | DO07 | O7 IP_N_FO Station occupied | -1 | T#0s |
+| DI08 | Panel I0 S1 START | DO08 | Panel Q0 P1 START lamp | -1 | T#0s |
+| DI09 | Panel I1 S2 STOP (NC) | DO09 | Panel Q1 P2 RESET lamp | -1 | T#0s |
+| DI10 | Panel I2 S3 AUTO/MAN | DO10 | Panel Q2 P3 lamp | -1 | T#0s |
+| DI11 | Panel I3 S4 RESET | DO11 | Panel Q3 P4 lamp | -1 | T#0s |
+| DI12 | Panel I4 external | DO12 | Panel Q4 external | -1 | T#0s |
+| DI13 | Panel I5 external E-stop | DO13 | Panel Q5 external | -1 | T#0s |
+| DI14 | Panel I6 external | DO14 | Panel Q6 external | -1 | T#0s |
+| DI15 | Panel I7 external | DO15 | Panel Q7 external | -1 | T#0s |
+
+## `HS2` — device `PLC_HP` (plc-handling-processing), modules 3 + 4
+
+| Channel | `LabelDIxx` | Channel | `LabelDOxx` | `ExclDOxx` | `PulseDOxx` |
+|---|---|---|---|---|---|
+| DI00 | I0 PART_AV Workpiece available | DO00 | O0 1M1 Handling to upstream station | 1 | T#0s |
+| DI01 | I1 1B1 Handling at upstream station | DO01 | O1 1M2 Handling to downstream station | 0 | T#0s |
+| DI02 | I2 1B2 Handling at downstream station | DO02 | O2 2M1 Extend gripper (lower) | -1 | T#0s |
+| DI03 | I3 1B3 Handling at sorting (middle) position | DO03 | O3 3M1 Open gripper | -1 | T#0s |
+| DI04 | I4 2B1 Gripper extended (lowered) | DO04 | O4 spare | -1 | T#0s |
+| DI05 | I5 2B2 Gripper retracted (raised) | DO05 | O5 spare | -1 | T#0s |
+| DI06 | I6 3B1 Workpiece is not black | DO06 | O6 spare | -1 | T#0s |
 | DI07 | I7 IP_FI Downstream station free | DO07 | O7 IP_N_FO Station occupied | -1 | T#0s |
 | DI08 | Panel I0 S1 START | DO08 | Panel Q0 P1 START lamp | -1 | T#0s |
 | DI09 | Panel I1 S2 STOP (NC) | DO09 | Panel Q1 P2 RESET lamp | -1 | T#0s |

@@ -18,8 +18,8 @@ MAX_LABEL = 48  # proposed STRING length for the labels
 INSTANCES = [
     ("DS", "PLC_DS", "plc-distributing", "1 + 2", "distributing", [(1, 2), (3, 4)], {2: "T#500ms"}),
     ("TS", "PLC_TS", "plc-testing", "1 + 2", "testing", [(0, 1)], {}),
-    ("HS2", "PLC_HP", "plc-handling-processing", "1 + 2", "handling", [(0, 1)], {}),
-    ("PS", "PLC_HP", "plc-handling-processing", "3 + 4", "processing", [(2, 3)], {1: "T#300ms"}),
+    ("PS", "PLC_HP", "plc-handling-processing", "1 + 2", "processing", [(2, 3)], {1: "T#300ms"}),
+    ("HS2", "PLC_HP", "plc-handling-processing", "3 + 4", "handling", [(0, 1)], {}),
     ("CV_AB", "PLC_CV", "plc-conveyor", "1 + 2", None, [], {}),
     ("CV_CD", "PLC_CV", "plc-conveyor", "3 + 4", None, [], {}),
     ("HS6", "PLC_HS", "plc-handling-sorting", "1 + 2", "handling", [(0, 1)], {}),

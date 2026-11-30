@@ -27,7 +27,7 @@ spec.loader.exec_module(params)
 
 # instance name in EAE -> (entry in v0_params.INSTANCES, module pair on its PLC: 1 or 2)
 INSTANCE_MAP = {"DS": ("DS", 1), "TS": ("TS", 1), "CV": ("CV_AB", 1), "CV_AB": ("CV_AB", 1), "CV_CD": ("CV_CD", 2),
-                "HS2": ("HS2", 1), "PS": ("PS", 2), "HS6": ("HS6", 1), "SS": ("SS", 2)}
+                "HS2": ("HS2", 2), "PS": ("PS", 1), "HS6": ("HS6", 1), "SS": ("SS", 2)}
 
 
 def ascii_text(text):
