@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FBType SYSTEM "../LibraryElement.dtd">
+<FBType GUID="e1a20008-4c10-4b80-9a10-000000000008" Name="Stop1Coord" Comment="Basic Function Block Type" Namespace="Main">
+  <Identification Standard="61499-2" />
+  <VersionInfo Organization="Schneider Electric" Version="0.0" Author=" " Date="11/25/2026" Remarks="Conveyor Stop 1 coordinator with primary Testing done and secondary sensor check" />
+  <InterfaceList>
+    <EventInputs>
+      <Event Name="INIT" Comment="Initialization Request">
+        <With Var="QI" />
+        <With Var="AutoRelease" />
+        <With Var="Tray" />
+        <With Var="Workpiece" />
+      </Event>
+      <Event Name="REQ_CFG" Comment="Auto-release configuration update from Station 1">
+        <With Var="AutoRelease" />
+      </Event>
+      <Event Name="REQ_SNS" Comment="Stop 1 tray and workpiece sensor update">
+        <With Var="Tray" />
+        <With Var="Workpiece" />
+      </Event>
+      <Event Name="TEST_DONE" Comment="Primary Testing pass-complete notification from Station 1" />
+      <Event Name="ARR_TMR_DONE" Comment="Tray arrival settle timer elapsed" />
+      <Event Name="REL_TMR_DONE" Comment="Tray departure stopper clear delay elapsed" />
+    </EventInputs>
+    <EventOutputs>
+      <Event Name="INITO" Comment="Initialization Confirm">
+        <With Var="QO" />
+        <With Var="Release" />
+        <With Var="CoordState" />
+      </Event>
+      <Event Name="REL_CNF" Comment="Stop 1 release command update">
+        <With Var="Release" />
+      </Event>
+      <Event Name="ARR_TMR_START" Comment="Start tray arrival settle debounce timer" />
+      <Event Name="ARR_TMR_STOP" Comment="Cancel tray arrival settle debounce timer" />
+      <Event Name="REL_TMR_START" Comment="Start post-departure release clear timer" />
+      <Event Name="REL_TMR_STOP" Comment="Cancel post-departure release clear timer" />
+      <Event Name="STATE_CNF" Comment="Coordinator state update">
+        <With Var="CoordState" />
+      </Event>
+    </EventOutputs>
+    <InputVars>
+      <VarDeclaration Name="QI" Type="BOOL" InitialValue="TRUE" Comment="Input event qualifier" />
+      <VarDeclaration Name="AutoRelease" Type="BOOL" InitialValue="FALSE" Comment="Stop 1 automatic release enable from Station 1" />
+      <VarDeclaration Name="Tray" Type="BOOL" InitialValue="FALSE" Comment="Tray present at Stop 1 (M1.DI02)" />
+      <VarDeclaration Name="Workpiece" Type="BOOL" InitialValue="FALSE" Comment="Workpiece present in Station 1 pocket (M1.DI05)" />
+    </InputVars>
+    <OutputVars>
+      <VarDeclaration Name="QO" Type="BOOL" Comment="Output event qualifier" />
+      <VarDeclaration Name="Release" Type="BOOL" InitialValue="FALSE" Comment="Temporary release command to Stop1 StopPoint" />
+      <VarDeclaration Name="CoordState" Type="INT" InitialValue="0" Comment="0=Idle,1=ArriveSettle,2=WaitTestDone,3=WaitPartCheck,4=Releasing,5=RelClearWait" />
+    </OutputVars>
+  </InterfaceList>
+  <BasicFB>
+    <Attribute Name="FBType.Basic.Algorithm.Order" Value="algInit,algArrTmr,algTestDone,algRelTmr,algEval,algClrRel,algClrArrStart,algClrArrStop,algClrRelStart,algClrRelStop" />
+    <InternalVars>
+      <VarDeclaration Name="state" Type="INT" InitialValue="0" Comment="Internal state machine value" />
+      <VarDeclaration Name="wantRelCnf" Type="BOOL" InitialValue="FALSE" Comment="Pending REL_CNF event flag" />
+      <VarDeclaration Name="wantArrStart" Type="BOOL" InitialValue="FALSE" Comment="Pending ARR_TMR_START event flag" />
+      <VarDeclaration Name="wantArrStop" Type="BOOL" InitialValue="FALSE" Comment="Pending ARR_TMR_STOP event flag" />
+      <VarDeclaration Name="wantRelStart" Type="BOOL" InitialValue="FALSE" Comment="Pending REL_TMR_START event flag" />
+      <VarDeclaration Name="wantRelStop" Type="BOOL" InitialValue="FALSE" Comment="Pending REL_TMR_STOP event flag" />
+    </InternalVars>
+    <ECC>
+      <ECState Name="START" Comment="Initial State" x="1200" y="900" />
+      <ECState Name="DO_INIT" x="688" y="268">
+        <ECAction Algorithm="algInit" Output="INITO" />
+        <ECAction Output="REL_CNF" />
+        <ECAction Output="STATE_CNF" />
+      </ECState>
+      <ECState Name="DO_EVAL" x="2088" y="640">
+        <ECAction Algorithm="algEval" Output="STATE_CNF" />
+      </ECState>
+      <ECState Name="DO_ARR_TMR" x="2240" y="164">
+        <ECAction Algorithm="algArrTmr" Output="STATE_CNF" />
+      </ECState>
+      <ECState Name="DO_TEST_DONE" x="2116" y="1272">
+        <ECAction Algorithm="algTestDone" Output="STATE_CNF" />
+      </ECState>
+      <ECState Name="DO_REL_TMR" x="2100" y="2048">
+        <ECAction Algorithm="algRelTmr" />
+        <ECAction Algorithm="algEval" Output="STATE_CNF" />
+      </ECState>
+      <ECState Name="DISPATCH" x="3300" y="900" />
+      <ECState Name="EMIT_REL" x="3864" y="220">
+        <ECAction Algorithm="algClrRel" Output="REL_CNF" />
+      </ECState>
+      <ECState Name="EMIT_ARR_START" x="4372" y="492">
+        <ECAction Algorithm="algClrArrStart" Output="ARR_TMR_START" />
+      </ECState>
+      <ECState Name="EMIT_ARR_STOP" x="4524" y="1012">
+        <ECAction Algorithm="algClrArrStop" Output="ARR_TMR_STOP" />
+      </ECState>
+      <ECState Name="EMIT_REL_START" x="4316" y="1604">
+        <ECAction Algorithm="algClrRelStart" Output="REL_TMR_START" />
+      </ECState>
+      <ECState Name="EMIT_REL_STOP" x="3748" y="1792">
+        <ECAction Algorithm="algClrRelStop" Output="REL_TMR_STOP" />
+      </ECState>
+      <ECTransition Source="START" Destination="DO_INIT" Condition="INIT" x="938.2628" y="659">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="253.8105,192.9848,218.1895,149.0152" />
+      </ECTransition>
+      <ECTransition Source="DO_INIT" Destination="START" Condition="1" x="1010.245" y="536.7889">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="237.6149,108.2782,273.2359,152.2478" />
+      </ECTransition>
+      <ECTransition Source="START" Destination="DO_EVAL" Condition="REQ_CFG" x="1620.979" y="692.7281">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="381.8262,176.0419,431.3001,161.5563" />
+      </ECTransition>
+      <ECTransition Source="START" Destination="DO_EVAL" Condition="REQ_SNS" x="1642.707" y="766.939">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="389.069,200.7789,438.543,186.2932" />
+      </ECTransition>
+      <ECTransition Source="START" Destination="DO_ARR_TMR" Condition="ARR_TMR_DONE" x="1711.795" y="457">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="392.8113,134.3181,467.1887,81.68186" />
+      </ECTransition>
+      <ECTransition Source="START" Destination="DO_TEST_DONE" Condition="TEST_DONE" x="1693.742" y="1012.033">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="396.4477,237.1858,451.3657,259.4887" />
+      </ECTransition>
+      <ECTransition Source="START" Destination="DO_REL_TMR" Condition="REL_TMR_DONE" x="1713.268" y="1427.727">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="398.0837,309.5909,466.2654,396.5605" />
+      </ECTransition>
+      <ECTransition Source="DO_EVAL" Destination="DISPATCH" Condition="1" x="2689.543" y="731.678">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="626.5696,185,713.5139,175.5152" />
+      </ECTransition>
+      <ECTransition Source="DO_ARR_TMR" Destination="DISPATCH" Condition="1" x="2822.424" y="470.3943">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="668.8546,86.14663,744.6622,138.7829" />
+      </ECTransition>
+      <ECTransition Source="DO_TEST_DONE" Destination="DISPATCH" Condition="1" x="2698.057" y="1006.51">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="641.5071,257.6515,712.4929,235.3485" />
+      </ECTransition>
+      <ECTransition Source="DO_REL_TMR" Destination="DISPATCH" Condition="1" x="2696.364" y="1399">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="629.5455,386.9848,720.4545,300.0152" />
+      </ECTransition>
+      <ECTransition Source="DISPATCH" Destination="EMIT_REL" Condition="wantRelCnf" x="3576.672" y="485">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="875.6067,138.9848,915.3932,91.01519" />
+      </ECTransition>
+      <ECTransition Source="EMIT_REL" Destination="DISPATCH" Condition="1" x="3647.182" y="607.8801">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="934.6359,131.9753,894.8493,179.9449" />
+      </ECTransition>
+      <ECTransition Source="DISPATCH" Destination="EMIT_ARR_START" Condition="wantArrStart" x="3811.587" y="620.9744">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="925.8719,161.9848,992.1279,137.0152" />
+      </ECTransition>
+      <ECTransition Source="EMIT_ARR_START" Destination="DISPATCH" Condition="1" x="3875.072" y="769.5972">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="1001.134,184.7135,934.6515,210.0164" />
+      </ECTransition>
+      <ECTransition Source="DISPATCH" Destination="EMIT_ARR_STOP" Condition="wantArrStop" x="3885.441" y="868.8535">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="936.7473,210.1207,1002.009,216.0923" />
+      </ECTransition>
+      <ECTransition Source="EMIT_ARR_STOP" Destination="DISPATCH" Condition="1" x="3866.481" y="1039.581">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="999.7307,266.5594,934.4692,260.3745" />
+      </ECTransition>
+      <ECTransition Source="DISPATCH" Destination="EMIT_REL_START" Condition="wantRelStart" x="3860.884" y="1190.353">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="930.181,267.4662,1002.296,317.4358" />
+      </ECTransition>
+      <ECTransition Source="EMIT_REL_START" Destination="DISPATCH" Condition="1" x="3799.136" y="1327">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="988.0577,362.9848,915.9424,313.0152" />
+      </ECTransition>
+      <ECTransition Source="DISPATCH" Destination="EMIT_REL_STOP" Condition="wantRelStop" x="3595.756" y="1312.339">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="886.8579,292.4615,919.8232,358.0977" />
+      </ECTransition>
+      <ECTransition Source="EMIT_REL_STOP" Destination="DISPATCH" Condition="1" x="3521.685" y="1421">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="897.4826,394.3181,864.5173,328.6819" />
+      </ECTransition>
+      <ECTransition Source="DISPATCH" Destination="START" Condition="1" x="2214.281" y="805.2417">
+        <Attribute Name="Configuration.Transaction.BezierPoints" Value="624.5696,178,480.5696,213" />
+      </ECTransition>
+    </ECC>
+    <Algorithm Name="algInit" Comment="Initialize Stop 1 coordinator state and outputs">
+      <ST><![CDATA[QO := QI;
+state := 0;
+Release := FALSE;
+CoordState := 0;
+wantRelCnf := FALSE;
+wantArrStart := FALSE;
+wantArrStop := FALSE;
+wantRelStart := FALSE;
+wantRelStop := FALSE;
+]]></ST>
+    </Algorithm>
+    <Algorithm Name="algArrTmr" Comment="Evaluate arriving tray after arrival settle delay">
+      <ST><![CDATA[IF AutoRelease AND (state = 1) THEN
+	IF NOT Tray THEN
+		state := 0;
+	ELSIF Workpiece THEN
+		(* Tray arrived already carrying a workpiece in pocket 1 -> bypass *)
+		IF NOT Release THEN
+			Release := TRUE;
+			wantRelCnf := TRUE;
+		END_IF;
+		state := 4;
+	ELSE
+		(* Tray arrived empty -> wait for primary TEST_DONE from Testing *)
+		state := 2;
+	END_IF;
+END_IF;
+CoordState := state;
+]]></ST>
+    </Algorithm>
+    <Algorithm Name="algTestDone" Comment="Handle primary Testing pass-complete notification">
+      <ST><![CDATA[IF AutoRelease THEN
+	IF state = 1 THEN
+		wantArrStop := TRUE;
+	END_IF;
+	IF (state = 1) OR (state = 2) THEN
+		IF NOT Tray THEN
+			state := 0;
+		ELSIF Workpiece THEN
+			(* Primary TEST_DONE + Secondary Tray & Workpiece confirmed *)
+			IF NOT Release THEN
+				Release := TRUE;
+				wantRelCnf := TRUE;
+			END_IF;
+			state := 4;
+		ELSE
+			(* Primary TEST_DONE received; wait for part to land on M1.DI05 *)
+			state := 3;
+		END_IF;
+	END_IF;
+END_IF;
+CoordState := state;
+]]></ST>
+    </Algorithm>
+    <Algorithm Name="algRelTmr" Comment="Clear Release after tray clears Stopper 1">
+      <ST><![CDATA[IF state = 5 THEN
+	IF Release THEN
+		Release := FALSE;
+		wantRelCnf := TRUE;
+	END_IF;
+	state := 0;
+END_IF;
+]]></ST>
+    </Algorithm>
+    <Algorithm Name="algEval" Comment="Evaluate Stop 1 release state on config or sensor changes">
+      <ST><![CDATA[IF NOT AutoRelease THEN
+	IF state = 1 THEN
+		wantArrStop := TRUE;
+	END_IF;
+	IF state = 5 THEN
+		wantRelStop := TRUE;
+	END_IF;
+	IF Release THEN
+		Release := FALSE;
+		wantRelCnf := TRUE;
+	END_IF;
+	state := 0;
+ELSE
+	IF NOT Tray THEN
+		IF state = 1 THEN
+			wantArrStop := TRUE;
+			state := 0;
+		ELSIF (state = 2) OR (state = 3) THEN
+			state := 0;
+		ELSIF state = 4 THEN
+			wantRelStart := TRUE;
+			state := 5;
+		END_IF;
+	ELSE
+		IF state = 3 THEN
+			(* Primary TEST_DONE already received -> secondary check *)
+			IF Workpiece THEN
+				IF NOT Release THEN
+					Release := TRUE;
+					wantRelCnf := TRUE;
+				END_IF;
+				state := 4;
+			END_IF;
+		ELSIF state = 0 THEN
+			wantArrStart := TRUE;
+			state := 1;
+		END_IF;
+		(* Note: in state = 2 (WaitTestDone), Workpiece alone NEVER opens the stopper! *)
+	END_IF;
+END_IF;
+
+CoordState := state;
+]]></ST>
+    </Algorithm>
+    <Algorithm Name="algClrRel" Comment="Clear REL_CNF emit flag">
+      <ST><![CDATA[wantRelCnf := FALSE;
+]]></ST>
+    </Algorithm>
+    <Algorithm Name="algClrArrStart" Comment="Clear ARR_TMR_START emit flag">
+      <ST><![CDATA[wantArrStart := FALSE;
+]]></ST>
+    </Algorithm>
+    <Algorithm Name="algClrArrStop" Comment="Clear ARR_TMR_STOP emit flag">
+      <ST><![CDATA[wantArrStop := FALSE;
+]]></ST>
+    </Algorithm>
+    <Algorithm Name="algClrRelStart" Comment="Clear REL_TMR_START emit flag">
+      <ST><![CDATA[wantRelStart := FALSE;
+]]></ST>
+    </Algorithm>
+    <Algorithm Name="algClrRelStop" Comment="Clear REL_TMR_STOP emit flag">
+      <ST><![CDATA[wantRelStop := FALSE;
+]]></ST>
+    </Algorithm>
+  </BasicFB>
+</FBType>
