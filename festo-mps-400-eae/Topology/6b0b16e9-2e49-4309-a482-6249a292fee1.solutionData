@@ -9,5 +9,5 @@
   "anonymousUserInformation": "{\u0022users_list\u0022:[{\u0022user_name\u0022:\u0022Anonymous\u0022,\u0022password\u0022:\u0022cb366a250499db16cfa075932fd153c2baf2dfdda46a14082b7ddf3eab1118d5\u0022,\u0022state\u0022:\u0022Active\u0022,\u0022AccountStartDate\u0022:null,\u0022assigned_role\u0022:[\u0022Anonymous\u0022]}],\u0022version\u0022:\u00221\u0022}",
   "anonymousRoleInformation": "{\u0022roles_list\u0022:[{\u0022name\u0022:\u0022Anonymous\u0022,\u0022permission_name\u0022:[\u0022Security Management\u0022,\u0022File Transfer\u0022,\u0022IP Configuration\u0022,\u0022Firmware Management\u0022,\u0022LaunchCanvas\u0022,\u0022OpenFacePlate\u0022,\u0022EditSymbol\u0022,\u0022Level_15\u0022]}],\u0022version\u0022:\u00221\u0022}",
   "solutionName": "festo-mps-400-eae",
-  "certThumbprint": "05A1F77EEEBD9D827AC2BB594AC6B1DAD3F96677;9BE58C1934510E4128FAB452C0062B45A75A22CC;EEB3DF5D4C7CF338D3D490320FE87A94E6FF0027;"
+  "certThumbprint": "05A1F77EEEBD9D827AC2BB594AC6B1DAD3F96677;9BE58C1934510E4128FAB452C0062B45A75A22CC;EEB3DF5D4C7CF338D3D490320FE87A94E6FF0027;8B589EED41F29F4FD52C481D9861865B036DEE43;"
 }
