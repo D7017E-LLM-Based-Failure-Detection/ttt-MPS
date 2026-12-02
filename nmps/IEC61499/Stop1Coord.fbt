@@ -20,7 +20,7 @@
       </Event>
       <Event Name="TEST_DONE" Comment="Primary Testing pass-complete notification from Station 1" />
       <Event Name="ARR_TMR_DONE" Comment="Tray arrival settle timer elapsed" />
-      <Event Name="REL_TMR_DONE" Comment="Tray departure stopper clear delay elapsed" />
+      <Event Name="REL_TMR_DONE" Comment="Minimum stopper open time elapsed" />
     </EventInputs>
     <EventOutputs>
       <Event Name="INITO" Comment="Initialization Confirm">
@@ -33,8 +33,8 @@
       </Event>
       <Event Name="ARR_TMR_START" Comment="Start tray arrival settle debounce timer" />
       <Event Name="ARR_TMR_STOP" Comment="Cancel tray arrival settle debounce timer" />
-      <Event Name="REL_TMR_START" Comment="Start post-departure release clear timer" />
-      <Event Name="REL_TMR_STOP" Comment="Cancel post-departure release clear timer" />
+      <Event Name="REL_TMR_START" Comment="Start minimum stopper open timer" />
+      <Event Name="REL_TMR_STOP" Comment="Cancel minimum stopper open timer" />
       <Event Name="STATE_CNF" Comment="Coordinator state update">
         <With Var="CoordState" />
       </Event>
@@ -48,7 +48,7 @@
     <OutputVars>
       <VarDeclaration Name="QO" Type="BOOL" Comment="Output event qualifier" />
       <VarDeclaration Name="Release" Type="BOOL" InitialValue="FALSE" Comment="Temporary release command to Stop1 StopPoint" />
-      <VarDeclaration Name="CoordState" Type="INT" InitialValue="0" Comment="0=Idle,1=ArriveSettle,2=WaitTestDone,3=WaitPartCheck,4=Releasing,5=RelClearWait" />
+      <VarDeclaration Name="CoordState" Type="INT" InitialValue="0" Comment="0=Idle,1=ArriveSettle,2=WaitTestDone,3=WaitPartCheck,4=MinOpenWait,5=WaitTrayClear" />
     </OutputVars>
   </InterfaceList>
   <BasicFB>
@@ -186,6 +186,7 @@ wantRelStop := FALSE;
 			Release := TRUE;
 			wantRelCnf := TRUE;
 		END_IF;
+		wantRelStart := TRUE;
 		state := 4;
 	ELSE
 		(* Tray arrived empty -> wait for primary TEST_DONE from Testing *)
@@ -209,6 +210,7 @@ CoordState := state;
 				Release := TRUE;
 				wantRelCnf := TRUE;
 			END_IF;
+			wantRelStart := TRUE;
 			state := 4;
 		ELSE
 			(* Primary TEST_DONE received; wait for part to land on M1.DI05 *)
@@ -219,13 +221,17 @@ END_IF;
 CoordState := state;
 ]]></ST>
     </Algorithm>
-    <Algorithm Name="algRelTmr" Comment="Clear Release after tray clears Stopper 1">
-      <ST><![CDATA[IF state = 5 THEN
-	IF Release THEN
-		Release := FALSE;
-		wantRelCnf := TRUE;
+    <Algorithm Name="algRelTmr" Comment="Check Tray after minimum open window; close immediately if already clear">
+      <ST><![CDATA[IF state = 4 THEN
+	IF NOT Tray THEN
+		IF Release THEN
+			Release := FALSE;
+			wantRelCnf := TRUE;
+		END_IF;
+		state := 0;
+	ELSE
+		state := 5;
 	END_IF;
-	state := 0;
 END_IF;
 ]]></ST>
     </Algorithm>
@@ -234,7 +240,7 @@ END_IF;
 	IF state = 1 THEN
 		wantArrStop := TRUE;
 	END_IF;
-	IF state = 5 THEN
+	IF state = 4 THEN
 		wantRelStop := TRUE;
 	END_IF;
 	IF Release THEN
@@ -249,10 +255,15 @@ ELSE
 			state := 0;
 		ELSIF (state = 2) OR (state = 3) THEN
 			state := 0;
-		ELSIF state = 4 THEN
-			wantRelStart := TRUE;
-			state := 5;
+		ELSIF state = 5 THEN
+			(* Minimum open time elapsed and tray has cleared sensor -> close stopper immediately *)
+			IF Release THEN
+				Release := FALSE;
+				wantRelCnf := TRUE;
+			END_IF;
+			state := 0;
 		END_IF;
+		(* Note: in state = 4 (MinOpenWait), NOT Tray flicker is ignored until Stop1RelTimer elapses. *)
 	ELSE
 		IF state = 3 THEN
 			(* Primary TEST_DONE already received -> secondary check *)
@@ -261,6 +272,7 @@ ELSE
 					Release := TRUE;
 					wantRelCnf := TRUE;
 				END_IF;
+				wantRelStart := TRUE;
 				state := 4;
 			END_IF;
 		ELSIF state = 0 THEN

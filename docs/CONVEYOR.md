@@ -110,7 +110,7 @@ Because each short/long conveyor segment only wires 1–2 stoppers and 1 belt dr
 | `StopX.Stopper` | `SE.App2CommonProcess.DigitalOutput` | Physical stopper coil output per station with faceplate & `Operator` override support. |
 | `StopX.TrayPresent` | `SE.App2CommonProcess.DigitalInput` | Tray-at-stopper sensor wrapper (`Stop1.TrayPresent` bound to `M1.DI02`). |
 | `StopX.WorkpiecePresent` | `SE.App2CommonProcess.DigitalInput` | Workpiece-on-tray sensor wrapper (`Stop1.WorkpiecePresent` bound to `M1.DI05`). |
-| `Stop1Coord`, `Stop1ArrTimer`, `Stop1RelTimer` | `Main.Stop1Coord` + `E_DELAY` (`T#1000ms` arrival, `T#500ms` release clear) | Owns Stop 1 automatic release inside `Conveyor`: primary `STOP1_TEST_DONE` check + secondary `Tray AND Workpiece` check (plus pre-filled tray bypass on arrival after `1000 ms` so `Testing` settles first at `500 ms`). |
+| `Stop1Coord`, `Stop1ArrTimer`, `Stop1RelTimer` | `Main.Stop1Coord` + `E_DELAY` (`T#1000ms` arrival, `T#500ms` minimum open) | Owns Stop 1 automatic release inside `Conveyor`: primary `STOP1_TEST_DONE` check + secondary `Tray AND Workpiece` check (plus pre-filled tray bypass on arrival after `1000 ms` so `Testing` settles first at `500 ms`). |
 
 ### Physical TM3 Digital I/O Binding (`PLC_CV`)
 
@@ -166,11 +166,11 @@ Each [`StopPoint`](../nmps/IEC61499/StopPoint/StopPoint.fbt) encapsulates `PassT
 [`Stop1Coord.fbt`](../nmps/IEC61499/Stop1Coord.fbt) inside [`Conveyor.fbt`](../nmps/IEC61499/Conveyor/Conveyor.fbt) (paired with `Stop1ArrTimer` `T#1000ms` and `Stop1RelTimer` `T#500ms`) owns the automatic temporary release of `Stop1` (`Release := TRUE`) whenever `Stop1AutoRelease` (`Auto S1 AND Auto-Rel` from `Testing`) is `TRUE`:
 
 1. **Arrival debounce & pre-filled tray bypass (`state = 1`, `ArriveSettle`):** When a tray arrives (`M1.DI02 = TRUE`), `Stop1ArrTimer` waits `1000 ms` (`500 ms` longer than `Testing.TraySettleTimer`) so `M1.DI05` stabilizes and `Testing` (`Station1Coord`) latches pre-filled trays in `WaitTrayLeave` before Stopper 1 opens.
-   - If the tray **already** has a workpiece in pocket 1 on arrival (`Tray AND Workpiece`), Station 1 will not run and `Stop1Coord` asserts `Release := TRUE` immediately (`state = 4`, `Releasing`).
+   - If the tray **already** has a workpiece in pocket 1 on arrival (`Tray AND Workpiece`), Station 1 will not run and `Stop1Coord` asserts `Release := TRUE` immediately (`state = 4`, `MinOpenWait`).
    - If the tray arrived **empty** (`NOT Workpiece`), `Stop1Coord` enters `WaitTestDone` (`state = 2`). While in `WaitTestDone`, `M1.DI05` alone **never** opens Stopper 1.
 2. **Primary check (`STOP1_TEST_DONE`):** Sent by `Testing` (`Station1Coord`) only after a passing `TestingCycle` completes (`LastPass = TRUE`). Rejected workpieces never emit `STOP1_TEST_DONE`, keeping Stopper 1 UP while Station 1 serves a replacement.
-3. **Secondary check (`Tray AND Workpiece`):** Upon `STOP1_TEST_DONE`, `Stop1Coord` checks `M1.DI02 AND M1.DI05`—waiting in `WaitPartCheck` (`state = 3`) if the workpiece is still sliding down Testing's chute—and asserts `Release := TRUE` once both sensors confirm the tray carries the workpiece (`state = 4`).
-4. **Clear & re-block (`state = 5`, `RelClearWait`):** Once `M1.DI02` clears, `Stop1RelTimer` holds `Release := TRUE` for `500 ms` before returning `Release := FALSE` (raising Stopper 1 back to blocking).
+3. **Secondary check (`Tray AND Workpiece`):** Upon `STOP1_TEST_DONE`, `Stop1Coord` checks `M1.DI02 AND M1.DI05`—waiting in `WaitPartCheck` (`state = 3`) if the workpiece is still sliding down Testing's chute—and asserts `Release := TRUE` once both sensors confirm the tray carries the workpiece (`state = 4`, `MinOpenWait`).
+4. **Minimum open window & immediate re-block (`state = 4 -> 5`, `MinOpenWait` -> `WaitTrayClear`):** When `Release := TRUE` is asserted, `Stop1RelTimer` starts a `500 ms` minimum open window (`MinOpenWait`) during which `M1.DI02` flicker is ignored as the tray starts moving. Once `Stop1RelTimer` elapses, if `M1.DI02` is already `FALSE` it closes Stopper 1 immediately (`Release := FALSE`, `Idle`); otherwise it enters `WaitTrayClear` (`state = 5`) and closes Stopper 1 immediately when `M1.DI02` turns `FALSE`.
 
 ### Startup Defaults & Offline Parameters (`Conveyor_CAT.offline.xml`)
 
