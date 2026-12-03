@@ -10,15 +10,9 @@
       </device>
     </network_profile>
     <network_profile name="(Default)">
-      <device id="0d5eb44a-26f1-468d-8caa-7f6bfe966b18" CompileTime="2026-11-25 09:10:55Z">
-        <sref snapshot="{BD04E256-F121-4B2C-9F29-5D5B359464BD}" state="ACTIVE" />
-      </device>
-      <device id="9b129585-0c86-45b1-8b59-a88961e02156" CompileTime="2026-11-25 09:16:23Z">
-        <sref snapshot="{7DEAC401-CF0B-4AC7-8DA0-111F1AC0D7D9}" state="ACTIVE" />
-      </device>
-      <device id="3787d19b-21b6-4484-a451-1bc349975489" CompileTime="2026-11-25 22:16:33Z">
-        <sref snapshot="{D7ED0123-E06D-4504-AD36-954688FF608C}" state="ACTIVE" />
-      </device>
+      <device id="0d5eb44a-26f1-468d-8caa-7f6bfe966b18" CompileTime="2026-12-02 08:43:14Z" />
+      <device id="9b129585-0c86-45b1-8b59-a88961e02156" CompileTime="2026-12-03 11:14:36Z" />
+      <device id="3787d19b-21b6-4484-a451-1bc349975489" CompileTime="2026-12-03 11:14:36Z" />
     </network_profile>
   </deployment>
 </baseline>
