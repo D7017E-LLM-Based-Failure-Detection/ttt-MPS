@@ -16,13 +16,13 @@ The Festo MPS 400 installation in EISLAB is over 10 years old and originally ran
 
 All five controllers run **M251 dPAC (`TM251MDESE`)** with **dPAC (EcoRT) `25.0.1`** firmware (matching EAE `25.0 UP 1`):
 
-| PLC ID | Role / Station(s) | Interface | TM3 Module Pairs | MAC Last Bytes | `ETH1` IP (EAE & HMI) | `ETH2` IP (Config) |
-| --- | --- | --- | --- | --- | --- | --- |
-| `PLC_DS` | Distributing (`distributing-1`) | IF1 | 1 pair | `D7:85` | `10.10.215.133` | `10.11.215.133` |
-| `PLC_TS` | Testing (`testing-1`) | IF1 | 1 pair | `D7:19` | `10.10.215.25` | `10.11.215.25` |
-| `PLC_HP` | Handling-1, Processing-1 (in pair order) | IF2 | 2 pairs | `D7:15` | `10.10.215.21` | `10.11.215.21` |
-| `PLC_CV` | Main conveyor loop (`Conveyor A–D`, `IF1–IF6`) | Loop | 2 pairs (`CV_AB`, `CV_CD`) | `D7:13` | `10.10.215.19` | `10.11.215.19` |
-| `PLC_HS` | Handling-2, Sorting-1 (in pair order) | IF6 | 2 pairs | `D6:FB` | `10.10.214.251` | `10.11.214.251` |
+| PLC ID     | Role / Station(s)                                    | Interface | TM3 Module Pairs               | MAC Last Bytes | `ETH1` IP (EAE & HMI) | `ETH2` IP (Config) |
+| ---------- | ---------------------------------------------------- | --------- | ------------------------------ | -------------- | ----------------------- | -------------------- |
+| `PLC_DS` | Distributing (`distributing-1`)                    | IF1       | 1 pair                         | `D7:85`      | `10.10.215.133`       | `10.11.215.133`    |
+| `PLC_TS` | Testing (`testing-1`)                              | IF1       | 1 pair                         | `D7:19`      | `10.10.215.25`        | `10.11.215.25`     |
+| `PLC_HP` | Handling-1, Processing-1 (in pair order)             | IF2       | 2 pairs                        | `D7:15`      | `10.10.215.21`        | `10.11.215.21`     |
+| `PLC_CV` | Main conveyor loop (`Conveyor A–D`, `IF1–IF6`) | Loop      | 2 pairs (`CV_AB`, `CV_CD`) | `D7:13`      | `10.10.215.19`        | `10.11.215.19`     |
+| `PLC_HS` | Handling-2, Sorting-1 (in pair order)                | IF6       | 2 pairs                        | `D6:FB`      | `10.10.214.251`       | `10.11.214.251`    |
 
 *Auxiliary HTTP remote I/O:* Three station busy status lamps (Testing, Handling @ IF2, Handling @ IF6) remain on the HTTP remote I/O module at `10.135.109.113`.
 
@@ -43,16 +43,17 @@ Each I/O rack uses alternating 16-channel input and output modules on the `BMTM3
 
 Every station pair follows a uniform 16-channel split:
 
-| Channel Range | Station I/O Module (`TM3DI16_G` / `TM3DQ16R_G`) | Conveyor PLC (`PLC_CV`) |
-| --- | --- | --- |
-| **Channels `0–7`** | Station I/O terminal (`XMA2` via SysLink) — actuators & sensors | Pair 1 (`0–15`): Conveyors A & B; Pair 2 (`0–15`): Conveyors C & D |
-| **Channels `8–15`** | Control console (`XMG1` via SysLink): `DI08`–`DI11` (`S1` Start, `S2` Stop [NC], `S3` Auto/Man, `S4` Reset); `DO08`–`DO11` (`P1`–`P4` lamps) | Conveyor terminals & stopper sensors/releases |
+| Channel Range                | Station I/O Module (`TM3DI16_G` / `TM3DQ16R_G`)                                                                                                                   | Conveyor PLC (`PLC_CV`)                                                |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| **Channels `0–7`**  | Station I/O terminal (`XMA2` via SysLink) — actuators & sensors                                                                                                    | Pair 1 (`0–15`): Conveyors A & B; Pair 2 (`0–15`): Conveyors C & D |
+| **Channels `8–15`** | Control console (`XMG1` via SysLink): `DI08`–`DI11` (`S1` Start, `S2` Stop [NC], `S3` Auto/Man, `S4` Reset); `DO08`–`DO11` (`P1`–`P4` lamps) | Conveyor terminals & stopper sensors/releases                            |
 
 On dual-station PLCs (`PLC_HP` and `PLC_HS`), the first DI/DO pair serves the first station (`handling-1` / `handling-2`) and the second DI/DO pair serves the second station (`processing-1` / `sorting-1`).
 
 ### SysLink Cable Color Rule
 
 When terminating reused Festo SysLink harness leads onto TM3 screw terminals:
+
 - **Solid-colored wires** correspond to **output** channels (`DO`).
 - **Two-colored (striped) wires** correspond to **input** channels (`DI`).
 
@@ -133,3 +134,32 @@ After connecting the completed controller racks to the conveyor terminals, lab E
 ![plugged-in](images/plugged-in.jpg)
 
 With power and Ethernet online, we resolved several loose terminal wires identified during continuity checks and successfully deployed and operated the Festo MPS 400 hardware over EAE 25.0.1.
+
+
+# Tutorial for fixing some known harware issues that might occur
+
+As the title suggests this will be a document for handling and fixing some of the moste common hardware issues for the MPS 400 that we have encountered. This document will mainly focus on actual hardware issues and might be extended later to fix firmware issues that exists due to the hardware.
+
+## Swivel arm misses workpiece
+
+Happens due to the blue wire that is connected to the swivel arm contiously hitting other object (like the magazine), causing the swivel arm to rotate itself after some time of running. Since we currently can't move any of the parts in station 1 and do not really want to shorten the cable this is a persisant issue that may occur.
+
+Easiest fix for this is to manually grab the arm with one hand and with the other simply rotate vaccuum peg that picks up and drops the workpiece. Rotate the peg untill it hits the middle of the workpiece from the magazine.
+
+## Swivel arm not rotating
+
+The most common issue here is that the screw that the swivel arm is attached to has become loose. This could either be from human intervention when trying to manually fix the described issue above or just after wear and tear of running the system.
+
+The fix for this is to find a allen key and thighten the screw (clockwise). To make sure that it is calibrated correctly so that it will hit both the workpiece when picking it up and when releasing it to the lift, move the entire arm to the the testing machine and plcae the peg in the position where it would normally release the workpiece and then tighten the screw. This could also be done at the place where it picks up the workpiece but then you would need to take the rotation of the peg in mind since the magazine blocks it from being screwed in at the position where it picks up the workpiece.
+
+## B2 Color sensor picking up wrong colors
+
+Usually happens when the sensoe is calibrated incorrectly, we are not entirely sure why this happens but most likely due to wear and tear. Easiest way to fix this is to place a black workpiece where at the bottom of the lift where the sensor can measure the reflection and color. Then to calibrate the sensor scre the flatheat screw at the top of the B2 sensor untill you can see both a green and a orange light at the top. To check that this also works for other workpieces, after checking that it works for a black workpiece place a red one and check that the light does not becomes green but stays orange and then the same for the gray/metallic workpiece.
+
+## System not connected to router
+
+First check that it is turned on, if not check that it is plugged in. If it is plugged in to voltage outage then check if that outage has power. If it has then try to manually restart the entire system by hitting the hidden switch under the moulding  loctad under the switch box by the door in the lab.
+
+## Some inpout/output signal not working
+
+Try to restart the system and pray. If you know extacly which input/output signal that is the issue then go to the box and check first that the cable is not slacking/loose. If it is then simply plug it in more. If you do not know which inout/output that is the issue then try to locate which cable box the issue comes from. Then try to yank all the cables and see which cable is loose, plug in that cable. If no cable is loose when yanking them all. Then most likley one or more cables are wired incorrectly and you need to follow the wiring diagram to check that every cable is wired correctly. If every wire is wired correctly, use a multimeter and check that everything gets power. And if non of the above works then we don't know, here best way to torubleshoot is trying to hard reset system manually and pray.
