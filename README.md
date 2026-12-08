@@ -27,9 +27,11 @@ Control software and HMI visualization for the Festo Modular Production System (
 
 ## Running Simulation & Deploying
 
-1. Open **Deploy and Diagnostic** and set **Active Network Profile** to **`Local Test`**.
-2. Right-click the target device and select **Start Runtime Simulation**.
-3. **Log in** to the device using the solution credentials.
+1. Open **Deploy and Diagnostic** and set **Active Network Profile**:
+   - **Local simulation:** Select **`Local Test`**, then right-click the target device and select **Start Runtime Simulation**.
+   - **Lab (physical controller):** Select **`Default`**.
+2. **Log in** to the device using the solution credentials.
+3. *(Recommended in the lab)* **Clean** the device and **Delete Persistent Data** before deploying to clear any leftover application or persistent state from previous runs.
 4. Deploy the configuration and application:
    - Run **Deploy and Restart** (for device configuration changes).
    - **Log in again** once the runtime finishes restarting.
